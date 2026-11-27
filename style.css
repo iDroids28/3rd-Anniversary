@@ -1,0 +1,1000 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f3a6c4;
+    --light-pink: #ffd5e5;
+    --purple: #241330;
+    --white: #fff5fa;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #170d24;
+    color: var(--white);
+    font-family: "DM Sans", sans-serif;
+}
+
+
+/* =========================================
+   PAGE SCROLL
+   (no CSS smooth-scroll: JS already eases the animation,
+    double smoothing made scrolling feel laggy)
+========================================= */
+
+.page-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #170d24;
+}
+
+.page-container.scroll-enabled {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+}
+
+.page-container.scroll-enabled::-webkit-scrollbar {
+    display: none;
+}
+
+.experience-track {
+    position: relative;
+    width: 100%;
+    height: 230vh;
+    height: 230svh;
+}
+
+.scene {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 45%, #402044 0%, #281532 42%, #170d24 100%);
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+/* The gradient is already soft, so the expensive blur() filter was removed. */
+.background-glow {
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    max-width: 850px;
+    max-height: 850px;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(205, 93, 151, 0.21) 0%, rgba(130, 58, 130, 0.09) 42%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 8% 18%, rgba(255,255,255,.9) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 18% 76%, rgba(255,255,255,.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 26% 33%, rgba(255,220,240,.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 37% 12%, rgba(255,255,255,.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 48% 84%, rgba(255,255,255,.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 60% 22%, rgba(255,220,240,.9) 50%, transparent 100%),
+        radial-gradient(2px 2px at 70% 68%, rgba(255,255,255,.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 81% 16%, rgba(255,255,255,.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 91% 42%, rgba(255,220,240,.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 94% 85%, rgba(255,255,255,.8) 50%, transparent 100%);
+    background-size: 100% 100%;
+    opacity: .65;
+    animation: twinkle 5s ease-in-out infinite alternate;
+    will-change: opacity;
+}
+
+.background-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 4, 17, .42) 100%);
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to   { opacity: .85; }
+}
+
+
+/* =========================================
+   MAIN ROSE
+========================================= */
+
+.flower-wrap {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 47%;
+    width: clamp(260px, 58vw, 570px);
+    transform: translate(-50%, -50%);
+    opacity: .94;
+    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .28));
+    pointer-events: none;
+    animation: rose-rotation 48s linear infinite;
+    will-change: transform;
+
+    transition:
+        transform 1s cubic-bezier(.16, .85, .25, 1),
+        opacity .9s ease;
+}
+
+.main-rose {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes rose-rotation {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.flower-wrap.is-shrinking {
+    animation: none;
+    transform: translate(-50%, -50%) scale(.035) rotate(190deg);
+    opacity: 0;
+}
+
+.flower-wrap.is-gone {
+    visibility: hidden;
+    will-change: auto;
+}
+
+
+/* =========================================
+   FLOWER PARTICLES
+   (no per-particle drop-shadow: it was the biggest cost
+    when 150+ flowers animated at once)
+========================================= */
+
+.flower-burst {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.flower-particle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    backface-visibility: hidden;
+}
+
+.flower-particle.is-dragging {
+    cursor: grabbing;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35));
+    z-index: 50;
+}
+
+.flower-particle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   EXPLOSION
+========================================= */
+
+.burst-effect {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.burst-effect.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.burst-ring {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 35px;
+    height: 35px;
+    border: 2px solid rgba(255, 177, 210, .85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(.1);
+    opacity: 0;
+}
+
+.burst-effect.active .burst-ring {
+    animation: shockwave 1.15s cubic-bezier(.12, .55, .3, 1) forwards;
+}
+
+.burst-ring.ring-two {
+    border-color: rgba(255, 215, 235, .5);
+    animation-delay: .12s !important;
+}
+
+.burst-ring.ring-three {
+    border-color: rgba(213, 139, 201, .42);
+    animation-delay: .24s !important;
+}
+
+.burst-glow {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 184, 217, .5) 0%, rgba(230, 112, 177, .2) 35%, transparent 72%);
+    transform: translate(-50%, -50%) scale(.05);
+    opacity: 0;
+}
+
+.burst-effect.active .burst-glow {
+    animation: bloom-glow .85s ease-out forwards;
+}
+
+@keyframes shockwave {
+    0%   { transform: translate(-50%, -50%) scale(.1); opacity: .9; }
+    75%  { opacity: .48; }
+    100% { transform: translate(-50%, -50%) scale(27); opacity: 0; }
+}
+
+@keyframes bloom-glow {
+    0%   { transform: translate(-50%, -50%) scale(.05); opacity: 0; }
+    25%  { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+}
+
+
+/* =========================================
+   LOCK CARD
+========================================= */
+
+.lock-card {
+    position: absolute;
+    z-index: 30;
+    top: 50%;
+    left: 50%;
+    width: min(390px, calc(100% - 36px));
+    padding: 30px 28px 22px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, .17);
+    border-radius: 27px;
+    background: rgba(30, 17, 40, .74);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .32),
+        inset 0 1px 1px rgba(255, 255, 255, .08);
+
+    transition:
+        opacity .75s ease,
+        transform .85s cubic-bezier(.2, .8, .2, 1),
+        visibility .75s ease;
+}
+
+.lock-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border: 1px solid rgba(255, 180, 211, .4);
+    border-radius: 50%;
+    color: #ffc4dc;
+    font-size: 25px;
+    background: rgba(244, 145, 188, .1);
+}
+
+.lock-eyebrow {
+    color: #e9a4c3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+
+.lock-title {
+    margin-top: 8px;
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(42px, 8vw, 53px);
+    font-weight: 400;
+    color: #fff2f8;
+}
+
+.lock-description {
+    max-width: 310px;
+    margin: 6px auto 18px;
+    color: rgba(255, 239, 248, .72);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lock-description strong {
+    color: #ffc3dd;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   PIN DISPLAY (6 digits)
+========================================= */
+
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 12px;
+}
+
+.pin-slot {
+    width: 32px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid rgba(255, 195, 221, .45);
+    color: #ffe3ef;
+    font-size: 24px;
+    font-weight: 500;
+    transition: transform .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.pin-slot.filled {
+    color: #ffc3dd;
+    border-color: #ffb1d0;
+    transform: translateY(-2px);
+}
+
+.pin-status {
+    min-height: 15px;
+    margin-bottom: 14px;
+    color: rgba(255, 222, 239, .5);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.pin-status.error   { color: #ff9eae; }
+.pin-status.success { color: #a9e6c2; }
+
+
+/* =========================================
+   KEYPAD
+========================================= */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 265px;
+    margin: 0 auto;
+}
+
+.key-button {
+    min-width: 0;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 14px;
+    outline: none;
+    color: #fff2f8;
+    background: rgba(255, 255, 255, .055);
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+.key-button:hover {
+    background: rgba(239, 146, 187, .15);
+    border-color: rgba(255, 184, 213, .32);
+}
+
+.key-button:active {
+    transform: scale(.94);
+    background: rgba(239, 146, 187, .23);
+}
+
+.key-special {
+    color: #e9a6c2;
+    background: rgba(255, 255, 255, .025);
+}
+
+.lock-footer {
+    margin-top: 20px;
+    color: rgba(255, 217, 237, .35);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .3em;
+}
+
+.lock-card.shake {
+    animation: card-shake .42s ease;
+}
+
+@keyframes card-shake {
+    0%, 100% { transform: translate(-50%, -50%); }
+    20%, 60% { transform: translate(calc(-50% - 9px), -50%); }
+    40%, 80% { transform: translate(calc(-50% + 9px), -50%); }
+}
+
+.lock-card.is-unlocking {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(.78);
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ANNIVERSARY GREETING
+========================================= */
+
+.anniversary-message {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.anniversary-message.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message-content {
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(.82);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transition: opacity 1s ease, transform 1.15s cubic-bezier(.16, .8, .25, 1);
+}
+
+.anniversary-message.is-visible .message-content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.message-eyebrow {
+    margin-bottom: 16px;
+    color: #f1bad1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .36em;
+}
+
+.message-content h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.message-happy,
+.message-love {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    line-height: 1.05;
+    color: #ffd5e5;
+    text-shadow: 0 0 20px rgba(246, 143, 190, .25);
+}
+
+.message-happy {
+    font-size: clamp(65px, 11vw, 108px);
+}
+
+.message-anniversary {
+    margin: 6px 0 2px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 6vw, 55px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff5fa;
+}
+
+.message-love {
+    margin-top: 1px;
+    font-size: clamp(62px, 10vw, 100px);
+}
+
+.message-heart {
+    margin-top: 15px;
+    color: #ffb1d0;
+    font-size: 27px;
+    animation: heart-beat 2s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.18); }
+}
+
+
+/* =========================================
+   PERSONAL LETTER
+   (backdrop-filter and animated blur removed: they forced a
+    full repaint on every scroll frame)
+========================================= */
+
+.continuation-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 22;
+    width: min(740px, calc(100% - 36px));
+    padding: clamp(18px, 3vw, 28px);
+
+    border: 1px solid rgba(255, 206, 228, .18);
+    border-radius: 24px;
+    background: rgba(25, 12, 34, .88);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .25), inset 0 1px 1px rgba(255, 255, 255, .06);
+
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: auto;
+    touch-action: pan-y;
+
+    transform: translate3d(-50%, calc(-50% + 65px), 0) scale(var(--letter-fit, 1));
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.continuation-eyebrow {
+    color: #e8a4c2;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+
+.continuation-title {
+    margin-top: 8px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff4f9;
+}
+
+.continuation-title span {
+    display: block;
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(39px, 6vw, 52px);
+    font-weight: 400;
+    color: #ffc2da;
+}
+
+.continuation-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 8px 0 13px;
+    color: #f2a9c8;
+    font-size: 17px;
+}
+
+.continuation-divider::before,
+.continuation-divider::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242, 169, 200, .55), transparent);
+}
+
+.continuation-copy {
+    max-width: 610px;
+    margin: 0 auto;
+    color: rgba(255, 242, 249, .9);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.continuation-copy p {
+    margin: 0 0 8px;
+}
+
+.continuation-copy p:last-child {
+    margin-bottom: 0;
+}
+
+.continuation-signature {
+    margin-top: 12px;
+    color: #ffd0e2;
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(29px, 4vw, 36px);
+    line-height: 1.1;
+}
+
+.continuation-footer {
+    margin-top: 10px;
+    color: rgba(239, 178, 207, .75);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .26em;
+}
+
+
+/* =========================================
+   BOUQUET
+   Fixed 280 x 190 stage so the fan of flowers always lines up
+   with the paper wrapper (same size on every screen; the whole
+   letter is already auto-scaled by JS).
+========================================= */
+
+.bouquet-section {
+    position: relative;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.bouquet-heading {
+    margin-bottom: 0;
+    color: #eeb3cd;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .24em;
+}
+
+.bouquet-stage {
+    position: relative;
+    width: 280px;
+    max-width: 100%;
+    height: 190px;
+    margin: 0 auto;
+    isolation: isolate;
+    overflow: hidden;
+    contain: layout paint;
+}
+
+/* Flowers sit BEHIND the paper wrapper so stems tuck inside it. */
+.bouquet-flowers {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bouquet-button {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bouquet-wrapper {
+    display: block;
+    flex: 0 0 auto;
+    width: 260px;
+    height: 110px;
+    overflow: visible;
+    transform-origin: center bottom;
+    transition: transform .32s cubic-bezier(.2, .75, .25, 1);
+}
+
+.bouquet-button:hover .bouquet-wrapper  { transform: translateY(-3px); }
+.bouquet-button:active .bouquet-wrapper { transform: scale(.97); }
+
+.bouquet-button:focus-visible {
+    outline: 2px solid #f4b4d0;
+    outline-offset: -3px;
+    border-radius: 18px;
+}
+
+.bouquet-button:disabled {
+    cursor: default;
+}
+
+.bouquet-hint {
+    display: block;
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-height: 13px;
+    margin: -1px 0 3px;
+    padding: 0 5px;
+    color: rgba(255, 220, 237, .82);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.bouquet-button.is-complete .bouquet-hint {
+    color: #ffd0e2;
+}
+
+/* A flower is positioned so its STEM END sits on one shared point
+   (inside the paper), then rotated around that point into a fan. */
+.bouquet-revealed-flower {
+    position: absolute;
+    left: 50%;
+    bottom: var(--flower-bottom, 46px);
+    width: var(--flower-width, 84px);
+    height: var(--flower-height, 154px);
+    z-index: var(--flower-depth, 3);
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0) scale(.55) rotate(var(--flower-tilt, 0deg));
+    transform-origin: center bottom;
+    backface-visibility: hidden;
+    animation: flower-grow .85s cubic-bezier(.18, .72, .24, 1) both;
+    pointer-events: none;
+}
+
+.bouquet-revealed-flower svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+@keyframes flower-grow {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, 12px, 0) scale(.55) rotate(var(--flower-tilt, 0deg));
+    }
+    68% {
+        opacity: 1;
+        transform: translate3d(-50%, -2px, 0) scale(1.035) rotate(calc(var(--flower-tilt, 0deg) + 2deg));
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1) rotate(var(--flower-tilt, 0deg));
+    }
+}
+
+.bouquet-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bouquet-flying-petal {
+    position: absolute;
+    width: 10px;
+    height: 16px;
+    border-radius: 80% 15% 75% 15%;
+    background: linear-gradient(135deg, #ffeaf2, #e989b2);
+    opacity: 0;
+    animation: bouquet-petal-fly .95s cubic-bezier(.16, .65, .25, 1) forwards;
+}
+
+@keyframes bouquet-petal-fly {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+    25%  { opacity: .95; }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.8) rotate(var(--rotation));
+    }
+}
+
+.bouquet-progress {
+    color: rgba(255, 217, 237, .7);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.bouquet-message {
+    min-height: 23px;
+    margin-top: 4px;
+    color: #ffd1e3;
+    font-family: "Great Vibes", cursive;
+    font-size: 23px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .45s ease, transform .45s ease;
+}
+
+.bouquet-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   SCROLL CUE
+========================================= */
+
+.scroll-cue {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    z-index: 24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 17px;
+    border: 1px solid rgba(255, 220, 238, .15);
+    border-radius: 30px;
+    background: rgba(25, 12, 34, .5);
+    color: rgba(255, 227, 241, .78);
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .23em;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 12px);
+    transition: opacity .6s ease, transform .6s ease, background .2s ease, visibility .6s ease;
+}
+
+.scroll-cue.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.scroll-cue:hover {
+    background: rgba(239, 146, 187, .13);
+}
+
+.scroll-cue svg {
+    animation: scroll-arrow 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-arrow {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(5px); }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .flower-wrap {
+        width: min(88vw, 430px);
+        top: 45%;
+    }
+
+    .lock-card {
+        padding: 24px 18px 18px;
+        width: min(355px, calc(100% - 30px));
+        border-radius: 23px;
+    }
+
+    .lock-title { font-size: 44px; }
+    .lock-description { font-size: 11px; margin-bottom: 14px; }
+
+    .pin-display { gap: 7px; }
+    .pin-slot { width: 29px; height: 40px; font-size: 22px; }
+
+    .keypad { gap: 8px; max-width: 250px; }
+    .key-button { height: 44px; border-radius: 12px; }
+
+    .message-eyebrow { font-size: 8px; letter-spacing: .28em; }
+    .message-happy { font-size: clamp(63px, 17vw, 85px); }
+    .message-anniversary { font-size: clamp(27px, 7vw, 39px); }
+    .message-love { font-size: clamp(60px, 16vw, 82px); }
+
+    .continuation-content {
+        width: calc(100% - 25px);
+        padding: 15px 13px;
+        border-radius: 19px;
+    }
+
+    .continuation-eyebrow { font-size: 7px; letter-spacing: .2em; }
+    .continuation-title { margin-top: 6px; font-size: 23px; }
+    .continuation-title span { font-size: 38px; }
+    .continuation-divider { margin: 6px 0 9px; }
+    .continuation-copy { font-size: 11px; line-height: 1.45; }
+    .continuation-copy p { margin-bottom: 6px; }
+    .continuation-signature { margin-top: 8px; font-size: 29px; }
+
+    .bouquet-section { margin-top: 8px; }
+    .bouquet-heading,
+    .bouquet-hint { font-size: 7px; }
+    .bouquet-message { font-size: 21px; }
+
+    .continuation-footer { margin-top: 7px; font-size: 7px; }
+    .scroll-cue { bottom: 13px; font-size: 7px; }
+}
+
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 680px) {
+
+    .lock-card { padding-top: 18px; padding-bottom: 14px; }
+    .lock-icon { width: 36px; height: 36px; margin-bottom: 9px; font-size: 20px; }
+    .lock-title { font-size: 38px; margin-top: 4px; }
+    .lock-description { margin-bottom: 8px; line-height: 1.5; }
+    .pin-slot { height: 34px; }
+    .key-button { height: 38px; }
+    .keypad { gap: 6px; }
+    .lock-footer { margin-top: 12px; }
+
+    .continuation-content { padding-top: 12px; padding-bottom: 12px; }
+    .continuation-copy { line-height: 1.38; font-size: 11px; }
+
+    .scroll-cue { bottom: 8px; }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

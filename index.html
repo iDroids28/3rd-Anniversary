@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#170d24">
+
+    <title>Happy 3rd Anniversary, My Love</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page-container locked" id="pageContainer">
+    <div class="experience-track" id="experienceTrack">
+        <section class="scene" id="scene">
+
+            <!-- BACKGROUND -->
+            <div class="background-glow"></div>
+            <div class="stars"></div>
+            <div class="background-vignette"></div>
+
+            <!-- MAIN ROSE -->
+            <div class="flower-wrap" id="flowerWrap">
+                <svg class="main-rose" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="rosePetal" cx="35%" cy="25%" r="80%">
+                            <stop offset="0%" stop-color="#ffd5e6"/>
+                            <stop offset="48%" stop-color="#e985ad"/>
+                            <stop offset="100%" stop-color="#9f315f"/>
+                        </radialGradient>
+                        <radialGradient id="roseInner" cx="35%" cy="25%" r="80%">
+                            <stop offset="0%" stop-color="#ffe0e9"/>
+                            <stop offset="55%" stop-color="#e77ca2"/>
+                            <stop offset="100%" stop-color="#a93667"/>
+                        </radialGradient>
+                        <linearGradient id="roseStem" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#9fc18b"/>
+                            <stop offset="100%" stop-color="#315f49"/>
+                        </linearGradient>
+                        <radialGradient id="roseCenter">
+                            <stop offset="0%" stop-color="#7e214b"/>
+                            <stop offset="60%" stop-color="#b83d70"/>
+                            <stop offset="100%" stop-color="#e987ad"/>
+                        </radialGradient>
+                    </defs>
+
+                    <path d="M200 230 C170 320 238 378 195 490" fill="none" stroke="url(#roseStem)" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M194 345 C105 285 68 317 115 355 C142 379 173 364 194 345Z" fill="#80ad78"/>
+                    <path d="M207 405 C290 339 337 373 293 410 C266 433 231 420 207 405Z" fill="#608d67"/>
+
+                    <g fill="url(#rosePetal)">
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(0 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(45 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(90 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(135 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(180 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(225 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(270 200 190)"/>
+                        <ellipse cx="200" cy="112" rx="37" ry="78" transform="rotate(315 200 190)"/>
+                    </g>
+
+                    <g fill="url(#roseInner)">
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(20 200 190)"/>
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(80 200 190)"/>
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(140 200 190)"/>
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(200 200 190)"/>
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(260 200 190)"/>
+                        <ellipse cx="200" cy="140" rx="29" ry="57" transform="rotate(320 200 190)"/>
+                    </g>
+
+                    <circle cx="200" cy="190" r="23" fill="url(#roseCenter)"/>
+                    <path d="M200 176 C220 179 224 197 208 207 C193 214 179 198 190 186 C198 177 211 183 211 192" fill="none" stroke="#ffd0e0" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- FLOWER EXPLOSION -->
+            <div class="flower-burst" id="flowerBurst"></div>
+            <div class="burst-effect" id="burstEffect"></div>
+
+            <!-- ANNIVERSARY GREETING -->
+            <div class="anniversary-message" id="anniversaryMessage">
+                <div class="message-content" id="messageContent">
+                    <p class="message-eyebrow">THREE YEARS • ONE LOVE</p>
+                    <h2>
+                        <span class="message-happy">Happy</span>
+                        <span class="message-anniversary">3rd Anniversary</span>
+                        <span class="message-love">Love</span>
+                    </h2>
+                    <div class="message-heart">♡</div>
+                </div>
+            </div>
+
+            <!-- PERSONAL LETTER -->
+            <div class="continuation-content" id="continuationContent">
+
+                <p class="continuation-eyebrow">A MESSAGE FROM MY HEART</p>
+
+                <h2 class="continuation-title">
+                    Happy anniversary,
+                    <span>my love.</span>
+                </h2>
+
+                <div class="continuation-divider"><span>♡</span></div>
+
+                <div class="continuation-copy">
+                    <p>I hope you always find happiness and have countless reasons to smile.</p>
+                    <p>Keep working hard in your studies, and never forget to take care of yourself and focus on your personal growth.</p>
+                    <p>Don't let anyone who tries to bring you down affect your peace or make you doubt your worth.</p>
+                    <p>Stay strong, keep believing in yourself, and remain focused on becoming the best version of yourself.</p>
+                    <p>Above all, never forget to pray and put your trust in God. May He continue to guide you, protect you, and bless you in everything you do.</p>
+                </div>
+
+                <p class="continuation-signature">I love you so much, my love.</p>
+
+                <!-- BOUQUET -->
+                <div class="bouquet-section">
+
+                    <p class="bouquet-heading">A LITTLE BOUQUET FOR YOU</p>
+
+                    <div class="bouquet-stage" id="bouquetStage">
+
+                        <div class="bouquet-flowers" id="bouquetFlowers"></div>
+                        <div class="bouquet-petals" id="bouquetPetals" aria-hidden="true"></div>
+
+                        <button class="bouquet-button" id="bouquetButton" type="button"
+                                aria-label="Tap the bouquet to add one flower. Eight flowers maximum.">
+
+                            <svg class="bouquet-wrapper" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="paperMain" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fff1e7"/>
+                                        <stop offset="50%" stop-color="#e9b9cc"/>
+                                        <stop offset="100%" stop-color="#bd799b"/>
+                                    </linearGradient>
+                                    <linearGradient id="paperFold" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffe9ee"/>
+                                        <stop offset="100%" stop-color="#d28eac"/>
+                                    </linearGradient>
+                                    <linearGradient id="ribbonColor" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffd2e2"/>
+                                        <stop offset="100%" stop-color="#bd5786"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <path d="M58 9 Q140 35 222 9 L178 112 Q140 99 102 112Z" fill="url(#paperMain)" stroke="#f7d8e5" stroke-width="1.8"/>
+                                <path d="M58 9 Q111 49 102 112 L83 84Z" fill="url(#paperFold)" opacity=".85"/>
+                                <path d="M222 9 Q169 49 178 112 L198 82Z" fill="#c987a3" opacity=".7"/>
+                                <path d="M140 35 Q128 76 140 103" stroke="#fff2ed" stroke-width="2" opacity=".65" fill="none"/>
+                                <path d="M58 9 Q140 35 222 9" fill="none" stroke="#f8e3e9" stroke-width="3" stroke-linecap="round"/>
+
+                                <path d="M138 63 C109 37 85 50 104 68 C116 79 128 69 140 63 C155 43 185 49 173 67 C164 80 149 70 138 63"
+                                      fill="url(#ribbonColor)" stroke="#f9ccdc" stroke-width="1.8"/>
+                                <path d="M137 65 C119 80 110 96 108 111" fill="none" stroke="#c76b91" stroke-width="7" stroke-linecap="round"/>
+                                <path d="M143 65 C160 81 169 96 171 111" fill="none" stroke="#e18eae" stroke-width="7" stroke-linecap="round"/>
+                                <circle cx="140" cy="64" r="8" fill="#ffe7ef" stroke="#d987a8" stroke-width="1.5"/>
+                            </svg>
+
+                            <span class="bouquet-hint" id="bouquetHint">TAP TO ADD YOUR FIRST FLOWER ♡</span>
+                        </button>
+                    </div>
+
+                    <div class="bouquet-progress" id="bouquetProgress" aria-live="polite" aria-atomic="true">0 / 8 FLOWERS</div>
+
+                    <p class="bouquet-message" id="bouquetMessage" aria-live="polite">Your bouquet is waiting to bloom. ♡</p>
+                </div>
+
+                <div class="continuation-footer">WITH ALL MY LOVE, JOSH ♡</div>
+            </div>
+
+            <!-- SCROLL BUTTON -->
+            <button class="scroll-cue" id="scrollCue" type="button">
+                <span>SCROLL TO READ MY MESSAGE</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4V19M5 12L12 19L19 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- PIN LOCK -->
+            <div class="lock-card" id="lockCard">
+
+                <div class="lock-icon">♡</div>
+
+                <p class="lock-eyebrow">A LITTLE SURPRISE FOR YOU</p>
+
+                <h1 class="lock-title">Just for us.</h1>
+
+                <p class="lock-description">
+                    Enter the date we became a couple to unlock your surprise.
+                    <br>
+                    <strong>Format: MMDDYY</strong> &middot; It all began in <strong>2023</strong> ♡
+                </p>
+
+                <div class="pin-display" id="pinDisplay" aria-label="PIN input">
+                    <span class="pin-slot">•</span>
+                    <span class="pin-slot">•</span>
+                    <span class="pin-slot">•</span>
+                    <span class="pin-slot">•</span>
+                    <span class="pin-slot">•</span>
+                    <span class="pin-slot">•</span>
+                </div>
+
+                <p class="pin-status" id="pinStatus" aria-live="polite">ENTER YOUR 6-DIGIT CODE</p>
+
+                <div class="keypad" id="keypad">
+                    <button class="key-button" type="button" data-digit="1">1</button>
+                    <button class="key-button" type="button" data-digit="2">2</button>
+                    <button class="key-button" type="button" data-digit="3">3</button>
+                    <button class="key-button" type="button" data-digit="4">4</button>
+                    <button class="key-button" type="button" data-digit="5">5</button>
+                    <button class="key-button" type="button" data-digit="6">6</button>
+                    <button class="key-button" type="button" data-digit="7">7</button>
+                    <button class="key-button" type="button" data-digit="8">8</button>
+                    <button class="key-button" type="button" data-digit="9">9</button>
+                    <button class="key-button key-special" type="button" data-action="clear">C</button>
+                    <button class="key-button" type="button" data-digit="0">0</button>
+                    <button class="key-button key-special" type="button" data-action="delete">⌫</button>
+                </div>
+
+                <p class="lock-footer">MADE WITH LOVE ♡</p>
+            </div>
+
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
